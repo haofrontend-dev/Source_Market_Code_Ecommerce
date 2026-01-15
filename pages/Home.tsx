@@ -2,13 +2,11 @@
 import React from 'react';
 import ProductCard from '../components/ProductCard';
 import { PRODUCTS } from '../constants';
-import { Product } from '../types';
+import { useCart } from '../lib/context';
 
-interface HomeProps {
-  addToCart: (product: Product) => void;
-}
+const Home: React.FC = () => {
+  const { addToCart } = useCart();
 
-const Home: React.FC<HomeProps> = ({ addToCart }) => {
   return (
     <div className="container mx-auto px-4 py-8 space-y-12">
       {/* Hero Grid */}
@@ -90,41 +88,6 @@ const Home: React.FC<HomeProps> = ({ addToCart }) => {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
           {[...PRODUCTS, ...PRODUCTS].slice(0, 8).map((product, idx) => (
             <ProductCard key={`${product.id}-${idx}`} product={{...product, id: `${product.id}-${idx}`}} onAdd={addToCart} />
-          ))}
-        </div>
-        <div className="flex justify-center mt-10">
-          <button className="flex items-center gap-2 bg-primary text-white px-8 py-3 rounded-2xl font-bold hover:scale-105 transition-transform shadow-xl shadow-primary/20">
-            Xem thêm sản phẩm <span className="material-icons-round">keyboard_arrow_down</span>
-          </button>
-        </div>
-      </section>
-
-      {/* Affiliate Section */}
-      <section className="bg-white dark:bg-slate-900 rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-slate-100 dark:border-slate-800">
-        <div className="p-12 lg:w-1/2 space-y-8">
-          <h2 className="text-4xl font-black text-slate-800 dark:text-white leading-tight">KIẾM TIỀN VỚI<br/><span className="text-primary">GAMIKEY</span></h2>
-          <div className="space-y-6">
-            {[
-              { idx: 1, color: 'blue', text: 'Nhận link Affiliate Gamikey từ bảng điều khiển cộng tác viên của bạn.' },
-              { idx: 2, color: 'pink', text: 'Đăng tải link qua các kênh mạng xã hội, diễn đàn, website của bạn.' },
-              { idx: 3, color: 'emerald', text: 'Nhận tỷ lệ hoa hồng hấp dẫn lên đến 30% cho mỗi đơn hàng thành công.' },
-            ].map(step => (
-              <div key={step.idx} className="flex items-start gap-4">
-                <span className={`flex-shrink-0 w-10 h-10 rounded-full bg-${step.color}-100 dark:bg-${step.color}-900/30 text-${step.color}-600 flex items-center justify-center font-bold`}>{step.idx}</span>
-                <p className="font-medium">{step.text}</p>
-              </div>
-            ))}
-          </div>
-          <button className="bg-slate-900 dark:bg-primary text-white px-8 py-4 rounded-2xl font-bold hover:brightness-110 transition-all shadow-xl">Đăng ký ngay</button>
-        </div>
-        <div className="lg:w-1/2 bg-slate-50 dark:bg-slate-800 grid grid-cols-2 md:grid-cols-3">
-          {[1,2,3].map(i => (
-            <img 
-              key={i}
-              src={`https://picsum.photos/seed/${i + 10}/400/600`} 
-              alt="Work" 
-              className="h-full w-full object-cover hover:brightness-75 transition-all cursor-pointer" 
-            />
           ))}
         </div>
       </section>

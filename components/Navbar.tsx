@@ -1,22 +1,22 @@
 
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+'use client';
+
+import React from 'react';
+import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../constants';
+import { useCart } from '../lib/context';
 
 interface NavbarProps {
-  cartCount: number;
   onToggleTheme: () => void;
   isDarkMode: boolean;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ cartCount, onToggleTheme, isDarkMode }) => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navigate = useNavigate();
+const Navbar: React.FC<NavbarProps> = ({ onToggleTheme, isDarkMode }) => {
+  const { cartCount } = useCart();
 
   return (
     <nav className="sticky top-0 z-50 bg-slate-900 text-white shadow-xl">
       <div className="container mx-auto px-4">
-        {/* Top Header */}
         <div className="flex items-center justify-between py-3 gap-4">
           <Link to="/" className="flex items-center gap-2 group">
             <div className="bg-primary p-2 rounded-lg group-hover:rotate-12 transition-transform">
@@ -38,7 +38,7 @@ const Navbar: React.FC<NavbarProps> = ({ cartCount, onToggleTheme, isDarkMode })
 
           <div className="flex items-center gap-4">
             <button onClick={onToggleTheme} className="p-2 hover:bg-slate-800 rounded-full transition-colors">
-              <span className="material-symbols-outlined">{isDarkMode ? 'light_mode' : 'dark_mode'}</span>
+              <span className="material-icons-round">{isDarkMode ? 'light_mode' : 'dark_mode'}</span>
             </button>
             <Link to="/login" className="flex items-center gap-2 hover:text-primary transition-colors">
               <span className="material-icons-round text-xl">account_circle</span>
@@ -58,13 +58,9 @@ const Navbar: React.FC<NavbarProps> = ({ cartCount, onToggleTheme, isDarkMode })
         </div>
       </div>
 
-      {/* Categories Bar */}
       <div className="bg-slate-800 border-t border-slate-700">
         <div className="container mx-auto px-4 py-2 flex items-center gap-6 overflow-x-auto hide-scrollbar whitespace-nowrap text-xs font-semibold uppercase tracking-wider">
-          <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="flex items-center gap-2 bg-primary px-3 py-2 rounded-md hover:bg-orange-600 transition-colors"
-          >
+          <button className="flex items-center gap-2 bg-primary px-3 py-2 rounded-md hover:bg-orange-600 transition-colors">
             <span className="material-icons-round text-sm">menu</span>
             Danh mục
           </button>

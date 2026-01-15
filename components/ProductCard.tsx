@@ -1,4 +1,6 @@
 
+'use client';
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Product } from '../types';
@@ -12,7 +14,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAdd }) => {
   const formatPrice = (p: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(p);
 
   return (
-    <div className="bg-white dark:bg-card-dark rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-slate-100 dark:border-slate-800 group h-full flex flex-col">
+    <div className="bg-white dark:bg-slate-800/50 rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-slate-100 dark:border-slate-700 group h-full flex flex-col">
       <Link to={`/product/${product.id}`} className="relative aspect-square rounded-2xl overflow-hidden mb-4 block">
         <img 
           src={product.image} 
@@ -21,9 +23,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAdd }) => {
         />
         {product.tags.includes('HOT') && (
           <span className="absolute top-3 right-3 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-lg">HOT</span>
-        )}
-        {product.discount && (
-          <span className="absolute top-3 left-3 bg-primary text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-lg">-{product.discount}%</span>
         )}
       </Link>
 
@@ -49,7 +48,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAdd }) => {
             <span className="text-primary font-bold text-lg">{formatPrice(product.price)}</span>
           </div>
           <button 
-            onClick={() => onAdd(product)}
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); onAdd(product); }}
             className="bg-secondary hover:brightness-110 text-white p-2.5 rounded-xl transition-all shadow-lg shadow-secondary/20"
           >
             <span className="material-icons-round text-lg">add_shopping_cart</span>
