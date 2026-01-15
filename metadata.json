@@ -1,0 +1,9 @@
+
+{
+  "name": "Gamikey Digital Marketplace",
+  "description": "A world-class marketplace for premium digital accounts, software licenses, and creative tools. Featuring a robust shopping experience with secure payments and professional UI.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
